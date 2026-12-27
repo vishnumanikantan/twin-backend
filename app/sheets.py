@@ -20,10 +20,19 @@ def post(kind: str, data: dict) -> None:
 def _send(kind: str, data: dict) -> None:
     body = {"secret": settings.sheets_secret, "type": kind, **data}
     try:
-        # Apps Script answers a POST with a redirect to the result, so follow it
         resp = httpx.post(settings.sheets_webhook_url, json=body, timeout=20, follow_redirects=True)
-        result = resp.json()
-        if not result.get("ok"):
-            log.error("Sheet rejected %s: %s", kind, result)
     except Exception:
         log.exception("Sheet post failed for %s", kind)
+        return
+
+    try:
+        result = resp.json()
+    except ValueError:
+        log.error(
+            "Sheet gave no JSON for %s: status=%s url=%s body=%r",
+            kind, resp.status_code, resp.url, resp.text[:300],
+        )
+        return
+
+    if not result.get("ok"):
+        log.error("Sheet rejected %s: %s", kind, result)
