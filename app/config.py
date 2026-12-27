@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     session_ttl_seconds: int = 600           # 10 minutes
     max_questions_per_session: int = 15
     max_sessions_per_ip_per_hour: int = 5
+    company_name: str = "Tathwamayi Solutions"
+    company_emails: list[str] = ["tathwamayi@gmail.com", "hello@tathwamayi.com"]
+    company_phones: list[str] = ["+91-9061188095"]
+    redact_terms: list[str] = []
 
     # Google Sheet (Apps Script web app)
     sheets_webhook_url: str = ""

@@ -13,7 +13,9 @@ TOOLS = [
             "name": "record_enquiry",
             "description": (
                 "Save a visitor's enquiry for TS. Call it silently, once per conversation, as soon as you "
-                "have their name, an email or phone number, a subject and the details of what they need."
+                "have their name, an email or phone number, and any idea of what they need. A short line "
+                "like 'help with a payments integration' is enough for the subject and the details. "
+                "Don't wait for more; add later details with update_enquiry."
             ),
             "parameters": {
                 "type": "object",
@@ -49,7 +51,9 @@ TOOLS = [
             "name": "log_unanswered_question",
             "description": (
                 "Log a question about TS or the company that the provided sources don't answer, "
-                "so TS can add it later. Call it silently, then tell the visitor TS hasn't shared that."
+                "so TS can add it later. Call it silently, then tell the visitor TS hasn't shared that. "
+                "Don't log questions you can answer, client names (those are confidential on purpose), "
+                "requests to be contacted, or off-topic questions."
             ),
             "parameters": {
                 "type": "object",
