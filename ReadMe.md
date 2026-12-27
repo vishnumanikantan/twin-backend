@@ -1,0 +1,1 @@
+Run it using uvicorn app.main:app --reload
