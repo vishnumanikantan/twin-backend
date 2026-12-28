@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     recaptcha_secret: str
     recaptcha_min_score: float = 0.5
     recaptcha_action: str = "chat"
+    recaptcha_contact_action: str = "contact"  # website contact form
     allowed_hostnames: list[str] = ["localhost"]  # hostnames reCAPTCHA reports back
 
     # our own session tokens

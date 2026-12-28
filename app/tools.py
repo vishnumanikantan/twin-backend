@@ -120,6 +120,23 @@ def _record_enquiry(args: dict, sid: str) -> dict:
     return {"ok": True}
 
 
+def save_contact(name: str, email: str, company: str, message: str) -> bool:
+    """Website contact form: same row shape and Enquiries tab as the chat's record_enquiry."""
+    row = {
+        "id": secrets.token_hex(4),
+        "session_id": "contact-form",  # tells these rows apart from chat enquiries
+        "name": _cell(name, 200),
+        "email": _cell(email, 200),
+        "phone": "",
+        "subject": _cell(f"Website contact form: {company}" if company else "Website contact form", 200),
+        "details": _cell(message),
+    }
+    if not sheets.send("enquiry", row):
+        return False
+    notify("enquiry", {"name": row["name"], "subject": row["subject"]})
+    return True
+
+
 def _update_enquiry(args: dict, sid: str) -> dict:
     enquiry_id = _enquiries.get(sid)
     if not enquiry_id:
